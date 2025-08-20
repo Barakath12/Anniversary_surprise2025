@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anniversary Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh; /* allow page to grow */
+      background: linear-gradient(135deg, #6691ff, #ff33f1);
+      font-family: 'Georgia', serif;
+      overflow-x: hidden;
+    }
+
+    .center-container {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .heart {
+      width: 200px;
+      height: 200px;
+      background: red;
+      position: relative;
+      transform: rotate(-45deg);
+      animation: heartbeat 1s infinite;
+      cursor: pointer;
+    }
+    .heart:before,
+    .heart:after {
+      content: "";
+      width: 200px;
+      height: 200px;
+      background: red;
+      border-radius: 50%;
+      position: absolute;
+    }
+    .heart:before { top: -100px; left: 0; }
+    .heart:after { left: 100px; top: 0; }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1) rotate(-45deg); }
+      50% { transform: scale(1.2) rotate(-45deg); }
+    }
+
+    @keyframes burst {
+      0% { transform: scale(1) rotate(-45deg); opacity: 1; }
+      100% { transform: scale(3) rotate(-45deg); opacity: 0; }
+    }
+
+    .note {
+      display: none;
+      font-size: 1.6em;
+      color: #fff;
+      text-align: center;
+      max-width: 900px;
+      padding: 20px;
+      line-height: 1.6;
+      text-shadow: 0 0 15px rgba(255,255,255,0.8);
+      opacity: 0;
+      animation: fadeIn 3s ease forwards;
+      animation-delay: 1s;
+      margin: 50px auto;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .heart.burst { animation: burst 1s forwards; }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -50px;
+      color: rgba(255, 0, 0, 0.7);
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    /* 🎥 Video fade-in styling */
+    #anniversaryVideo {
+      opacity: 0;
+      animation: fadeIn 3s ease forwards;
+      animation-delay: 2s; /* starts after note fades in */
+      display: block;
+      margin: 30px auto;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.7);
+      width: 80%;
+      max-width: 800px;
+    }
+  </style>
+</head>
+<body>
+  <div class="center-container" id="heartContainer">
+    <div class="heart" id="heart"></div>
+  </div>
+
+  <div class="note" id="noteText">
+    <h1>Happy Anniversary My Love!</h1>
+    <p>To my dearest chellakutty,</p>
+    <b>Hi my love… 💖</b> Even though we’ve only had two months together in person, those days are the most precious memories of my life. Every smile, every touch, every moment with you still lives in my heart. Even from afar, you are my reason to be happy, my safe place, and my forever favorite person. Distance has only shown me how deep my love for you truly is — it grows stronger with each passing day. You are my today, my tomorrow, and my always. Happy 1st Anniversary, my love… this message is a small reminder that no matter where you are, my heart is always with you, beating only for you.
+    <br><br>
+    May Allah make us even more loving and more understanding of each other by every passing day. 
+    <br><br>
+    I know you feel down sometimes but I don't know how to make your mood light up. You are my everything sweetheart, I love you more than anyone in this world. Enta chellakutteena enikki ethra ishtam ondunnu ariyaamo, you are like my big baby. I love you sooooooooo much but don't know how to express it, but sometimes I may behave silly but that is also a way to show my love towards you.
+    <br><br>
+    I miss you a lot chellakutty and I also know how much you miss me. I just feel extremely sad sometimes but I don't say it to you because I know you will feel very lonely. I wish I could be with you always. I will be always there for you in any situations chellakutty. Inshallah Allah will make everything easy for us. Hasbunallaahu wa nihmal wakeel, besides Allah is with the most patient. 
+    <br><br>
+    I love you with all I am chellakutty. I love you soooooooooooooooo much.💖
+    <br><br>
+    It's our beautiful one year journey, I know that it was only for 2 months but the memories will last forever.
+
+
+    <!-- 🎥 Anniversary Video -->
+    <video id="anniversaryVideo" controls>
+      <source src="Video_2025_08_18_11_36_03.mp4" type="video/mp4">
+    </video>
+    <p>With all my love,</p>
+    <b>For my chellakutty</b>
+    <br>
+    <b>By your chellakutty</b>
+  </div>
+
+  
+
+  <script>
+    const heart = document.getElementById("heart");
+    const note = document.getElementById("noteText");
+    const music = document.getElementById("bgMusic");
+    const container = document.getElementById("heartContainer");
+
+    heart.addEventListener("click", () => {
+      heart.classList.add("burst");
+      setTimeout(() => {
+        container.style.display = "none"; // remove centered heart
+        note.style.display = "block";     // show note
+        window.scrollTo(0, 0);           // scroll to top when note appears
+      }, 1000);
+      music.play();
+    });
+
+    // Floating hearts animation
+    function createFloatingHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("floating-heart");
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createFloatingHeart, 800);
+  </script>
+</body>
+</html>
